@@ -1,0 +1,941 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    background-attachment: fixed;
+    min-height: 100%;
+    color: #fff;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+#game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px;
+    min-height: 100%;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* ==========================================
+   PANTALLA DE INICIO
+   ========================================== */
+#start-screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+    padding: 20px;
+}
+
+#start-screen.active {
+    display: flex;
+}
+
+.start-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+.start-content h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #f39c12, #e74c3c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.start-content > p {
+    color: #aaa;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.character-creation h3 {
+    margin-bottom: 15px;
+    color: #3498db;
+    font-size: 1.1rem;
+}
+
+#player-name {
+    padding: 14px 18px;
+    font-size: 16px; /* Evita zoom en iOS/Android */
+    border: none;
+    border-radius: 12px;
+    width: 100%;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    outline: none;
+}
+
+#player-name:focus {
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.5);
+}
+
+.avatar-selection {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.avatar-option {
+    font-size: 2.8rem;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    border: 3px solid transparent;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.avatar-option:active {
+    transform: scale(0.95);
+}
+
+.avatar-option.selected {
+    border-color: #3498db;
+    background: rgba(52, 152, 219, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #3498db, #2ecc71);
+    color: white;
+    border: none;
+    padding: 16px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    width: 100%;
+    -webkit-appearance: none;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
+}
+
+/* ==========================================
+   BARRA DE ESTADÍSTICAS
+   ========================================== */
+#stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 5px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 1.1rem;
+}
+
+#money { color: #2ecc71; }
+#debt { color: #e74c3c; }
+#hunger { color: #f39c12; }
+#happiness { color: #9b59b6; }
+#energy { color: #3498db; }
+
+/* ==========================================
+   ÁREA PRINCIPAL
+   ========================================== */
+#main-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.game-view {
+    display: none;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.game-view.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.game-view h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #3498db;
+    font-size: 1.3rem;
+}
+
+.view-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.view-header h2 {
+    margin: 0;
+    order: 2;
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    order: 1;
+    text-align: center;
+}
+
+.back-btn:active {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(0.98);
+}
+
+/* ==========================================
+   GRID DE UBICACIONES (MAPA)
+   ========================================== */
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.location {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    padding: 18px 8px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.location:active {
+    transform: scale(0.95);
+    border-color: #3498db;
+    background: rgba(52, 152, 219, 0.2);
+}
+
+.location-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.location-name {
+    font-size: 0.7rem;
+    color: #ccc;
+    line-height: 1.2;
+}
+
+/* ==========================================
+   TARJETAS (TRABAJOS, PROPIEDADES, TIENDAS)
+   ========================================== */
+.jobs-list, .properties-list, .shop-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.job-card, .property-card, .shop-item {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 16px;
+    border-radius: 15px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.job-card:active, .property-card:active, .shop-item:active {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.job-card h4, .property-card h4, .shop-item h4 {
+    color: #3498db;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    padding-right: 80px;
+}
+
+.job-card p, .property-card p, .shop-item p {
+    color: #bbb;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.job-card .salary, .property-card .price, .shop-item .price {
+    color: #2ecc71;
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+.job-card button, .property-card button, .shop-item button {
+    margin-top: 12px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    -webkit-appearance: none;
+}
+
+.job-card button { background: #3498db; color: white; }
+.property-card button { background: #9b59b6; color: white; }
+.shop-item button { background: #2ecc71; color: white; }
+
+.job-card button:active, .property-card button:active, .shop-item button:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.job-card button:disabled, .property-card button:disabled, .shop-item button:disabled {
+    background: #555;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.7;
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN
+   ========================================== */
+.action-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    background: linear-gradient(145deg, rgba(52, 152, 219, 0.3), rgba(52, 152, 219, 0.15));
+    border: 1px solid rgba(52, 152, 219, 0.5);
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    -webkit-appearance: none;
+    text-align: left;
+}
+
+.action-btn:active {
+    background: linear-gradient(145deg, rgba(52, 152, 219, 0.5), rgba(52, 152, 219, 0.3));
+    transform: scale(0.98);
+}
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   VISTA DE CASA
+   ========================================== */
+.home-info {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.home-info h3 {
+    color: #3498db;
+    margin-bottom: 8px;
+}
+
+.home-info p {
+    color: #bbb;
+    font-size: 0.9rem;
+    margin: 5px 0;
+}
+
+.home-actions {
+    margin-bottom: 15px;
+}
+
+.furniture-display {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.furniture-display h3 {
+    margin-bottom: 12px;
+    color: #f39c12;
+    font-size: 1rem;
+}
+
+#owned-furniture {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.furniture-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   BANCO
+   ========================================== */
+.bank-info {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.bank-info p {
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+.bank-actions h3 {
+    color: #f39c12;
+    margin: 20px 0 12px;
+    font-size: 1rem;
+}
+
+.loan-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.loan-btn {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    -webkit-appearance: none;
+}
+
+.loan-btn:active {
+    transform: scale(0.98);
+}
+
+.pay-debt-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.pay-debt-section input {
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    outline: none;
+}
+
+.pay-debt-section input:focus {
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.5);
+}
+
+/* ==========================================
+   PANEL DE INVENTARIO
+   ========================================== */
+#inventory-panel {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: 15px;
+}
+
+#inventory-panel h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #f39c12;
+    font-size: 1.1rem;
+}
+
+.inventory-section {
+    margin-bottom: 18px;
+}
+
+.inventory-section h4 {
+    color: #3498db;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+}
+
+.inventory-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.inventory-item button {
+    background: #2ecc71;
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    -webkit-appearance: none;
+}
+
+.inventory-item button:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================
+   MODAL DE NOTIFICACIONES
+   ========================================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #2c3e50, #1a252f);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.6;
+    white-space: pre-line;
+    color: #eee;
+}
+
+#close-notification {
+    width: 100%;
+    padding: 16px;
+}
+
+/* ==========================================
+   PANTALLA DE GAME OVER
+   ========================================== */
+#gameover-screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+    padding: 20px;
+}
+
+#gameover-screen.active {
+    display: flex;
+}
+
+.gameover-content {
+    text-align: center;
+    background: rgba(231, 76, 60, 0.15);
+    padding: 30px 25px;
+    border-radius: 20px;
+    border: 2px solid #e74c3c;
+    width: 100%;
+    max-width: 400px;
+}
+
+.gameover-content h1 {
+    color: #e74c3c;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.gameover-content > p {
+    margin-bottom: 15px;
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.final-stats {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 18px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.final-stats p {
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+#restart-btn {
+    margin-top: 10px;
+}
+
+/* ==========================================
+   GIMNASIO Y PARQUE
+   ========================================== */
+#gym-content, #park-content {
+    text-align: center;
+    padding: 10px;
+}
+
+#gym-content p, #park-content p {
+    margin-bottom: 15px;
+    color: #bbb;
+    font-size: 1rem;
+}
+
+#gym-membership-status {
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 1.1rem;
+}
+
+#gym-membership-status.active {
+    color: #2ecc71;
+}
+
+/* ==========================================
+   TRABAJO ACTUAL
+   ========================================== */
+#current-job-info {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+#current-job-info h3 {
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+.job-details p {
+    margin: 8px 0;
+    color: #bbb;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   REQUISITOS
+   ========================================== */
+.requirements {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+.requirements.met {
+    color: #2ecc71;
+}
+
+/* ==========================================
+   BADGES DE PROPIEDAD
+   ========================================== */
+.owned {
+    border: 2px solid #2ecc71 !important;
+}
+
+.owned::after {
+    content: "✓";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #2ecc71;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.current-job {
+    border: 2px solid #f39c12 !important;
+}
+
+.current-job::after {
+    content: "⭐";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 1.2rem;
+}
+
+/* ==========================================
+   SCROLLBAR PERSONALIZADO
+   ========================================== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(52, 152, 219, 0.5);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   DESKTOP (PANTALLAS GRANDES)
+   ========================================== */
+@media (min-width: 768px) {
+    #game-container {
+        padding: 20px;
+    }
+
+    .start-content {
+        padding: 40px 50px;
+    }
+
+    .start-content h1 {
+        font-size: 2.5rem;
+    }
+
+    #stats-bar {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .stat {
+        flex-direction: row;
+        gap: 8px;
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+
+    .stat-icon {
+        font-size: 1.2rem;
+    }
+
+    #main-area {
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .game-view {
+        flex: 1;
+        padding: 25px;
+        min-height: 500px;
+    }
+
+    .view-header {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .view-header h2 {
+        order: 0;
+    }
+
+    .back-btn {
+        width: auto;
+        order: 0;
+    }
+
+    .locations-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .location {
+        padding: 20px;
+        min-height: 110px;
+    }
+
+    .location-icon {
+        font-size: 2.5rem;
+    }
+
+    .location-name {
+        font-size: 0.85rem;
+    }
+
+    .jobs-list, .properties-list, .shop-items {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 15px;
+    }
+
+    .loan-options {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .loan-btn {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .pay-debt-section {
+        flex-direction: row;
+    }
+
+    .pay-debt-section input {
+        flex: 1;
+    }
+
+    #inventory-panel {
+        width: 280px;
+        flex-shrink: 0;
+    }
+
+    .location:hover {
+        transform: translateY(-5px);
+        border-color: #3498db;
+        box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+    }
+
+    .job-card:hover, .property-card:hover, .shop-item:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+    }
+
+    .action-btn:hover {
+        background: linear-gradient(145deg, rgba(52, 152, 219, 0.5), rgba(52, 152, 219, 0.3));
+        transform: translateX(5px);
+    }
+}
+
+/* ==========================================
+   PANTALLAS MUY PEQUEÑAS
+   ========================================== */
+@media (max-width: 360px) {
+    .locations-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .location {
+        padding: 12px 6px;
+        min-height: 80px;
+    }
+
+    .location-icon {
+        font-size: 1.6rem;
+    }
+
+    .location-name {
+        font-size: 0.65rem;
+    }
+
+    .stat {
+        padding: 6px 4px;
+        font-size: 0.7rem;
+    }
+
+    .stat-icon {
+        font-size: 0.95rem;
+    }
+
+    .start-content h1 {
+        font-size: 1.6rem;
+    }
+
+    .avatar-option {
+        font-size: 2.2rem;
+        padding: 8px;
+    }
+}

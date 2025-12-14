@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="format-detection" content="telephone=no">
+    <title>Life Simulator - Tu Nueva Vida</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Pantalla de inicio -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <h1>🏠 Life Simulator</h1>
+                <p>Comienza tu nueva vida desde cero</p>
+                <div class="character-creation">
+                    <h3>Crea tu personaje</h3>
+                    <input type="text" id="player-name" placeholder="Tu nombre" maxlength="20">
+                    <div class="avatar-selection">
+                        <span class="avatar-option selected" data-avatar="👨">👨</span>
+                        <span class="avatar-option" data-avatar="👩">👩</span>
+                        <span class="avatar-option" data-avatar="🧑">🧑</span>
+                    </div>
+                    <button id="start-game-btn" class="btn-primary">Comenzar Nueva Vida</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla principal del juego -->
+        <div id="game-screen" class="screen">
+            <!-- Barra superior de estadísticas -->
+            <div id="stats-bar">
+                <div class="stat">
+                    <span class="stat-icon">💰</span>
+                    <span id="money">0</span>€
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">💳</span>
+                    <span id="debt">0</span>€
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🍔</span>
+                    <span id="hunger">100</span>%
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">😊</span>
+                    <span id="happiness">100</span>%
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">⚡</span>
+                    <span id="energy">100</span>%
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">📅</span>
+                    Día <span id="day">1</span>
+                </div>
+            </div>
+
+            <!-- Área principal del juego -->
+            <div id="main-area">
+                <!-- Mapa de la ciudad -->
+                <div id="city-map" class="game-view active">
+                    <h2>🏙️ Ciudad</h2>
+                    <div class="locations-grid">
+                        <div class="location" data-location="home">
+                            <span class="location-icon">🏠</span>
+                            <span class="location-name">Mi Casa</span>
+                        </div>
+                        <div class="location" data-location="work">
+                            <span class="location-icon">💼</span>
+                            <span class="location-name">Trabajo</span>
+                        </div>
+                        <div class="location" data-location="job-center">
+                            <span class="location-icon">📋</span>
+                            <span class="location-name">Oficina de Empleo</span>
+                        </div>
+                        <div class="location" data-location="real-estate">
+                            <span class="location-icon">🏢</span>
+                            <span class="location-name">Inmobiliaria</span>
+                        </div>
+                        <div class="location" data-location="supermarket">
+                            <span class="location-icon">🛒</span>
+                            <span class="location-name">Supermercado</span>
+                        </div>
+                        <div class="location" data-location="furniture-store">
+                            <span class="location-icon">🛋️</span>
+                            <span class="location-name">Tienda de Muebles</span>
+                        </div>
+                        <div class="location" data-location="clothing-store">
+                            <span class="location-icon">👔</span>
+                            <span class="location-name">Tienda de Ropa</span>
+                        </div>
+                        <div class="location" data-location="car-dealer">
+                            <span class="location-icon">🚗</span>
+                            <span class="location-name">Concesionario</span>
+                        </div>
+                        <div class="location" data-location="bank">
+                            <span class="location-icon">🏦</span>
+                            <span class="location-name">Banco</span>
+                        </div>
+                        <div class="location" data-location="restaurant">
+                            <span class="location-icon">🍽️</span>
+                            <span class="location-name">Restaurante</span>
+                        </div>
+                        <div class="location" data-location="gym">
+                            <span class="location-icon">🏋️</span>
+                            <span class="location-name">Gimnasio</span>
+                        </div>
+                        <div class="location" data-location="park">
+                            <span class="location-icon">🌳</span>
+                            <span class="location-name">Parque</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vista de Casa -->
+                <div id="home-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🏠 Mi Casa</h2>
+                    </div>
+                    <div id="home-content">
+                        <div class="home-info">
+                            <p id="current-home-info">No tienes casa. Vive en un albergue gratuito.</p>
+                        </div>
+                        <div class="home-actions">
+                            <button class="action-btn" id="sleep-btn">😴 Dormir (+50 energía, siguiente día)</button>
+                            <button class="action-btn" id="cook-btn">🍳 Cocinar (+30 hambre, -10 energía)</button>
+                            <button class="action-btn" id="relax-btn">📺 Relajarse (+20 felicidad, -5 energía)</button>
+                        </div>
+                        <div class="furniture-display">
+                            <h3>Muebles</h3>
+                            <div id="owned-furniture"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vista de Trabajo -->
+                <div id="work-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>💼 Trabajo</h2>
+                    </div>
+                    <div id="work-content">
+                        <div id="current-job-info">
+                            <p>No tienes trabajo. Visita la oficina de empleo.</p>
+                        </div>
+                        <button class="action-btn" id="work-btn" style="display:none;">⚒️ Trabajar (4 horas)</button>
+                    </div>
+                </div>
+
+                <!-- Vista de Oficina de Empleo -->
+                <div id="job-center-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>📋 Oficina de Empleo</h2>
+                    </div>
+                    <div class="jobs-list" id="jobs-list"></div>
+                </div>
+
+                <!-- Vista de Inmobiliaria -->
+                <div id="real-estate-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🏢 Inmobiliaria</h2>
+                    </div>
+                    <div class="properties-list" id="properties-list"></div>
+                </div>
+
+                <!-- Vista de Supermercado -->
+                <div id="supermarket-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🛒 Supermercado</h2>
+                    </div>
+                    <div class="shop-items" id="food-items"></div>
+                </div>
+
+                <!-- Vista de Tienda de Muebles -->
+                <div id="furniture-store-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🛋️ Tienda de Muebles</h2>
+                    </div>
+                    <div class="shop-items" id="furniture-items"></div>
+                </div>
+
+                <!-- Vista de Tienda de Ropa -->
+                <div id="clothing-store-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>👔 Tienda de Ropa</h2>
+                    </div>
+                    <div class="shop-items" id="clothing-items"></div>
+                </div>
+
+                <!-- Vista de Concesionario -->
+                <div id="car-dealer-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🚗 Concesionario</h2>
+                    </div>
+                    <div class="shop-items" id="car-items"></div>
+                </div>
+
+                <!-- Vista de Banco -->
+                <div id="bank-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🏦 Banco</h2>
+                    </div>
+                    <div id="bank-content">
+                        <div class="bank-info">
+                            <p>💰 Saldo: <span id="bank-balance">0</span>€</p>
+                            <p>💳 Deuda total: <span id="bank-debt">0</span>€</p>
+                            <p>📅 Pago mensual: <span id="monthly-payment">0</span>€</p>
+                        </div>
+                        <div class="bank-actions">
+                            <h3>Solicitar Préstamo</h3>
+                            <div class="loan-options">
+                                <button class="loan-btn" data-amount="1000">1.000€ (5% interés)</button>
+                                <button class="loan-btn" data-amount="5000">5.000€ (7% interés)</button>
+                                <button class="loan-btn" data-amount="10000">10.000€ (10% interés)</button>
+                                <button class="loan-btn" data-amount="50000">50.000€ (12% interés)</button>
+                            </div>
+                            <h3>Pagar Deuda</h3>
+                            <div class="pay-debt-section">
+                                <input type="number" id="pay-debt-amount" placeholder="Cantidad a pagar" min="0">
+                                <button id="pay-debt-btn" class="btn-primary">Pagar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vista de Restaurante -->
+                <div id="restaurant-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🍽️ Restaurante</h2>
+                    </div>
+                    <div class="shop-items" id="restaurant-items"></div>
+                </div>
+
+                <!-- Vista de Gimnasio -->
+                <div id="gym-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🏋️ Gimnasio</h2>
+                    </div>
+                    <div id="gym-content">
+                        <p>Cuota mensual: 30€/mes</p>
+                        <p id="gym-membership-status">No eres miembro</p>
+                        <button id="gym-join-btn" class="action-btn">Unirse al gimnasio</button>
+                        <button id="gym-workout-btn" class="action-btn" style="display:none;">🏃 Entrenar (+15 felicidad, -20 energía, -10 hambre)</button>
+                    </div>
+                </div>
+
+                <!-- Vista de Parque -->
+                <div id="park-view" class="game-view">
+                    <div class="view-header">
+                        <button class="back-btn" data-back="city-map">← Volver</button>
+                        <h2>🌳 Parque</h2>
+                    </div>
+                    <div id="park-content">
+                        <p>Un lugar tranquilo para relajarse</p>
+                        <button class="action-btn" id="walk-btn">🚶 Pasear (+10 felicidad, -5 energía)</button>
+                        <button class="action-btn" id="bench-btn">🪑 Sentarse en un banco (+15 felicidad, +5 energía)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de inventario -->
+            <div id="inventory-panel">
+                <h3>🎒 Inventario</h3>
+                <div id="inventory-content">
+                    <div class="inventory-section">
+                        <h4>🍎 Comida</h4>
+                        <div id="food-inventory"></div>
+                    </div>
+                    <div class="inventory-section">
+                        <h4>👕 Ropa</h4>
+                        <div id="clothing-inventory"></div>
+                    </div>
+                    <div class="inventory-section">
+                        <h4>🚗 Vehículo</h4>
+                        <div id="car-inventory"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de notificaciones -->
+        <div id="notification-modal" class="modal">
+            <div class="modal-content">
+                <p id="notification-text"></p>
+                <button id="close-notification" class="btn-primary">Aceptar</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de Game Over -->
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h1>💀 Game Over</h1>
+                <p id="gameover-reason"></p>
+                <div class="final-stats">
+                    <p>Días sobrevividos: <span id="final-days">0</span></p>
+                    <p>Dinero total ganado: <span id="final-money">0</span>€</p>
+                </div>
+                <button id="restart-btn" class="btn-primary">Intentar de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
